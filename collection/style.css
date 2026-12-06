@@ -6,21 +6,51 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #1a1a1a;
+      background: linear-gradient(90deg, #3b82f6, #60a5fa);
       color: #111;
     }
 
     /* Top blue header */
     .top-bar {
-      height: 52px;
-      background: linear-gradient(90deg, #3b82f6, #60a5fa);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-height: 104px;
+      padding: 10px 16px;
+      background: linear-gradient(90deg, #d1b14a, #b08c48);
     }
+
+
+    /* Bottom blue header */
+    .bottom-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 104px;
+      padding: 12px 16px;
+      background: linear-gradient(90deg, #ddbd49, #d8b066);
+    }
+
+    .bottom-bar > center {
+      width: 100%;
+      text-align: center;
+    }
+
+    .bottom-bar .filters {
+      width: 100%;
+      margin: 0;
+    }
+
 
     /* Main page */
     .page {
       min-height: 100vh;
       background: 
-        linear-gradient(to bottom, #3b82f6 0 52px, transparent 52px),
+        linear-gradient(to bottom, #3ba2f6 0 52px, transparent 52px),
         url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1920&q=80') center/cover;
       background-color: #4a7c3f;
       padding: 40px 30px 60px;
@@ -41,10 +71,12 @@
     }
 
     .filter-btn {
+      display: inline-block;
       padding: 10px 24px;
       border-radius: 999px;
+      text-decoration: none;
       border: none;
-      background: rgba(255, 255, 255, 0.25);
+      background: #22543d;
       color: white;
       font-size: 15px;
       font-weight: 500;
@@ -54,13 +86,13 @@
     }
 
     .filter-btn:hover {
-      background: rgba(255, 255, 255, 0.4);
+      background: #123c2a;
     }
 
     .filter-btn.active {
-      background: #3b82f6;
+      background: #1d4ed8;
       color: white;
-      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+      box-shadow: 0 4px 15px rgba(29, 78, 216, 0.4);
     }
 
     /* Sort dropdown */
@@ -75,12 +107,11 @@
     .page {
       min-height: 100vh;
       background: 
-        linear-gradient(to bottom, #3b82f6 0%, #3b82f6 48px, transparent 48px),
+      
         url('images/adidasballcopy.gif') center/cover no-repeat;
       background-color: #4a7c3f; /* fallback green */
       padding: 80px 40px 60px;
     }
-
     .container {
       max-width: 1200px;
       margin: 0 auto;
@@ -89,11 +120,33 @@
     /* Header + Sort */
     .header {
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
       align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
       margin-bottom: 32px;
       color: white;
       text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+    }
+
+    .search-control {
+      flex: 1;
+    }
+
+    .search-input {
+      width: min(100%, 22rem);
+      padding: 9px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 8px;
+      background: white;
+      color: #111;
+      font: inherit;
+      text-shadow: none;
+    }
+
+    .search-input:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 2px;
     }
 
     .sort {
@@ -118,6 +171,19 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 28px;
+    }
+
+    .search-empty {
+      grid-column: 1 / -1;
+      padding: 24px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.55);
+      color: white;
+      text-align: center;
+    }
+
+    .search-empty[hidden] {
+      display: none;
     }
 
     /* Individual card */
@@ -162,6 +228,16 @@
       .page {
         padding: 70px 16px 40px;
       }
+      .header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .search-input {
+        width: 100%;
+      }
+      .sort {
+        justify-content: flex-end;
+      }
       .grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 16px;
@@ -179,17 +255,20 @@
 
 .lightbox-content {
   position: absolute;
-  bottom: clamp(1rem, 5vh, 3rem);
-  left: 50%;
-  width: min(90%, 32rem);
-  transform: translateX(-50%);
+  top: 50%;
+  left: 60%;
+  width: min(90%, 24rem);
+  transform: translate(-50%, -50%);
   padding: 1rem 1.25rem;
   color: rgb(5, 5, 5);
-  text-align: center;
-  background: rgba(201, 197, 197, 0.65);
+  text-align: left;
+  background: rgba(253, 253, 253, 0.65);
   border-radius: 0.75rem;
 }
 
+.lightbox-content p + p {
+  margin-top: 0.75rem;
+}
 
 .lightbox {
   /* Default to hidden */
@@ -227,4 +306,17 @@
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
+}
+
+.logo {
+  width: 80px;
+  height: auto;
+}
+
+.top-bar .logo:nth-of-type(5) {
+  width: 71.4px;
+}
+
+.top-bar .logo:nth-of-type(6) {
+  width: 61.2px;
 }
